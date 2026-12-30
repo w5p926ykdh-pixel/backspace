@@ -10,17 +10,15 @@
   <string>Backspace lets you choose images and files to share in conversations.</string>
   <key>UILaunchScreen</key>
   <dict/>
+  <key>UIUserInterfaceStyle</key>
+  <string>Dark</string>
   <key>UISupportedInterfaceOrientations</key>
   <array>
-    <string>UIInterfaceOrientationPortrait</string>
-    <string>UIInterfaceOrientationPortraitUpsideDown</string>
     <string>UIInterfaceOrientationLandscapeLeft</string>
     <string>UIInterfaceOrientationLandscapeRight</string>
   </array>
   <key>UISupportedInterfaceOrientations~ipad</key>
   <array>
-    <string>UIInterfaceOrientationPortrait</string>
-    <string>UIInterfaceOrientationPortraitUpsideDown</string>
     <string>UIInterfaceOrientationLandscapeLeft</string>
     <string>UIInterfaceOrientationLandscapeRight</string>
   </array>
