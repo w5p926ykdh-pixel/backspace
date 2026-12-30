@@ -224,7 +224,7 @@ private struct BackspaceWorkspace: View {
 
     private func loadSpaces() async {
         do { spaces = try await api.spaces() }
-        catch { self.error = error.localizedDescription }
+        catch let failure { self.error = failure.localizedDescription }
     }
 
     private func select(_ space: BackspaceSpace) async {
@@ -243,7 +243,7 @@ private struct BackspaceWorkspace: View {
         loading = true
         defer { loading = false }
         do { messages = try await api.messages(channelID: channel.id) }
-        catch { error = error.localizedDescription }
+        catch let failure { error = failure.localizedDescription }
     }
 }
 
