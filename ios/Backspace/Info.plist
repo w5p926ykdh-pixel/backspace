@@ -8,6 +8,8 @@
   <string>Backspace uses the microphone for voice and video calls.</string>
   <key>NSPhotoLibraryUsageDescription</key>
   <string>Backspace lets you choose images and files to share in conversations.</string>
+  <key>UIRequiresFullScreen</key>
+  <true/>
   <key>UILaunchScreen</key>
   <dict/>
   <key>UISupportedInterfaceOrientations</key>
