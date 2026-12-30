@@ -11,11 +11,13 @@ struct InstanceView: View {
         Group {
             if let activeURL {
                 BackspaceWebView(url: activeURL)
+                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
                     .ignoresSafeArea()
             } else {
                 setup
             }
         }
+        .background(Color.black)
         .preferredColorScheme(.dark)
         .onAppear {
             address = savedURL
