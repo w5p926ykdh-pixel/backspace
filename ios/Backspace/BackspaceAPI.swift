@@ -14,6 +14,10 @@ enum BackspaceAPIError: LocalizedError {
     }
 }
 
+private struct MessageResponse: Decodable {
+    let message: BackspaceMessage
+}
+
 final class BackspaceAPI {
     let baseURL: URL
     var token: String?
@@ -47,7 +51,8 @@ final class BackspaceAPI {
     }
 
     func sendMessage(channelID: String, content: String) async throws -> BackspaceMessage {
-        try await request("/api/channels/\(channelID)/messages", method: "POST", body: ["content": content])
+        let response: MessageResponse = try await request("/api/channels/\(channelID)/messages", method: "POST", body: ["content": content])
+        return response.message
     }
 
     private func request<T: Decodable>(
