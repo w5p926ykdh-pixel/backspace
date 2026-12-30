@@ -13,7 +13,7 @@ struct InstanceView: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                Color(red: 11 / 255, green: 11 / 255, blue: 16 / 255)
+                Color(red: 11.0 / 255.0, green: 11.0 / 255.0, blue: 16.0 / 255.0)
                     .ignoresSafeArea()
 
                 if let activeURL {
@@ -153,9 +153,8 @@ private struct BackspaceWebView: UIViewRepresentable {
         webView.uiDelegate = context.coordinator
 
         // Keep the web page flush with the app's actual iPad window bounds.
-        webView.translatesAutoresizingMaskIntoConstraints = false
         webView.isOpaque = false
-        webView.backgroundColor = UIColor(red: 11 / 255, green: 11 / 255, blue: 16 / 255, alpha: 1)
+        webView.backgroundColor = UIColor(red: 11.0 / 255.0, green: 11.0 / 255.0, blue: 16.0 / 255.0, alpha: 1.0)
         webView.scrollView.backgroundColor = webView.backgroundColor
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.scrollView.contentInset = .zero
