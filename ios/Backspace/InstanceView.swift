@@ -227,7 +227,7 @@ private struct BackspaceWorkspace: View {
             let detail = try await api.space(space.id)
             channels = detail.channels.filter { $0.type == "text" }.sorted { $0.name < $1.name }
             if let first = channels.first { await select(first) }
-        } catch { error = error.localizedDescription }
+        } catch let failure { self.error = failure.localizedDescription }
     }
 
     private func select(_ channel: BackspaceChannel) async {
