@@ -205,7 +205,15 @@ private struct BackspaceWorkspace: View {
                 if let selectedChannel {
                     MessagePane(api: api, channel: selectedChannel, messages: $messages, error: $error)
                 } else {
-                    ContentUnavailableView("Welcome to Backspace", systemImage: "bubble.left.and.bubble.right", description: Text("Choose a space and channel to open a conversation."))
+                    VStack(spacing: 12) {
+                        Image(systemName: "bubble.left.and.bubble.right")
+                            .font(.system(size: 42))
+                            .foregroundStyle(.secondary)
+                        Text("Welcome to Backspace").font(.title2.bold())
+                        Text("Choose a space and channel to open a conversation.")
+                            .font(.body).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -270,7 +278,7 @@ private struct MessagePane: View {
                     }
                     .padding(22)
                 }
-                .onChange(of: messages.count) { _, _ in
+                .onChange(of: messages.count) { _ in
                     if let last = messages.last { proxy.scrollTo(last.id, anchor: .bottom) }
                 }
             }
