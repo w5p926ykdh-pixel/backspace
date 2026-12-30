@@ -1,36 +1,20 @@
-# Backspace for iOS
+# Backspace for iPadOS
 
-This directory contains the first native iOS shell for Backspace. It is a SwiftUI
-application that hosts the existing Backspace mobile web client in WKWebView,
-so the server, authentication, messaging, and existing mobile UI remain shared
-with the web version instead of being reimplemented in a second codebase.
+This directory contains the native SwiftUI iPadOS client.
+
+## Current implementation
+
+- Native SwiftUI login screen
+- Server URL and session token persistence
+- REST API client for login, spaces, channels, channel history, and sending messages
+- Three-column iPad workspace layout
+
+The client talks directly to a Backspace server using its documented REST API. It does not embed the web client.
+
+## Current limitations
+
+This is an early native client foundation, not feature parity with the full Backspace web/desktop clients. WebSocket live updates, direct messages, voice/video, uploads, reactions, search, moderation, and the rest of the Backspace feature set are not implemented yet.
 
 ## Build
 
-Requirements: Xcode 16.4 or newer and XcodeGen.
-
-```sh
-cd ios
-xcodegen generate
-xcodebuild -project Backspace.xcodeproj -scheme Backspace \
-  -configuration Release -sdk iphoneos \
-  -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
-```
-
-The GitHub Actions workflow at .github/workflows/ios.yml builds an unsigned
-IPA artifact on pushes that touch ios/. The artifact must be signed with a
-valid Apple development certificate before iOS will install it.
-
-## Current scope and limitations
-
-- Enter and remember the URL of a self-hosted Backspace instance.
-- Reuse the existing mobile web client and its authentication/session storage.
-- Camera and microphone access are requested through iOS WebKit permissions.
-- File selection and ordinary web navigation are handled by WebKit.
-- The app does not host a Backspace server; an instance URL is required.
-- iOS screen broadcasting needs a ReplayKit Broadcast Upload Extension and
-  native integration. It is not implemented in this initial shell.
-- Push notifications and native CallKit integration are also future work.
-
-The supported installable PWA remains available in Safari while native features
-are developed.
+The GitHub Actions workflow generates the Xcode project with XcodeGen, builds for iPadOS, and packages an unsigned IPA artifact.
