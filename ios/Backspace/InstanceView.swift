@@ -6,46 +6,27 @@ struct InstanceView: View {
     @AppStorage("backspace.instanceURL") private var savedURL = ""
     @State private var address = ""
     @State private var activeURL: URL?
-    @State private var showSettings = false
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if let activeURL {
-                    BackspaceWebView(url: activeURL)
-                        .ignoresSafeArea(edges: .bottom)
-                } else {
-                    setup
-                }
+        Group {
+            if let activeURL {
+                BackspaceWebView(url: activeURL)
+                    .ignoresSafeArea()
+            } else {
+                setup
             }
-            .toolbar {
-                if activeURL != nil {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            activeURL = nil
-                            address = savedURL
-                        } label: {
-                            Image(systemName: "server.rack")
-                        }
-                        .accessibilityLabel("Change server")
-                    }
-                    ToolbarItem(placement: .principal) {
-                        Text("BACKSPACE")
-                            .font(.system(size: 14, weight: .black, design: .rounded))
-                            .tracking(2.5)
-                    }
-                }
-            }
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarBackground(Color(red: 0.055, green: 0.055, blue: 0.075), for: .navigationBar)
         }
-        .tint(Color(red: 0.58, green: 0.49, blue: 1.0))
+        .preferredColorScheme(.dark)
         .onAppear {
             address = savedURL
-            if let url = Self.validURL(savedURL) { activeURL = url }
+            if let url = Self.validURL(savedURL) {
+                activeURL = url
+            }
         }
     }
 
+    // This is only the first-run instance selector. Once connected, the app
+    // displays the instance's unmodified Backspace web client edge-to-edge.
     private var setup: some View {
         VStack(alignment: .leading, spacing: 22) {
             Spacer()
@@ -53,9 +34,9 @@ struct InstanceView: View {
                 .font(.system(size: 54, weight: .medium))
                 .foregroundStyle(Color(red: 0.58, green: 0.49, blue: 1.0))
             VStack(alignment: .leading, spacing: 8) {
-                Text("Your conversations. Your server.")
+                Text("Connect to Backspace")
                     .font(.system(size: 30, weight: .bold, design: .rounded))
-                Text("Connect to a Backspace instance to chat, join voice channels and share video.")
+                Text("Enter the address of your Backspace instance. The app will open its original web client.")
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
@@ -75,7 +56,7 @@ struct InstanceView: View {
                     HStack {
                         Text("Connect")
                         Spacer()
-                        Image(systemName: "arrow.up.right")
+                        Image(systemName: "arrow.right")
                     }
                     .font(.headline)
                     .padding(16)
@@ -86,7 +67,7 @@ struct InstanceView: View {
                 .opacity(Self.validURL(address) == nil ? 0.45 : 1)
             }
             Spacer()
-            Text("You need an existing Backspace server. This app does not host one.")
+            Text("You need an existing Backspace instance. This app does not host a server.")
                 .font(.footnote)
                 .foregroundStyle(.tertiary)
         }
@@ -105,10 +86,11 @@ struct InstanceView: View {
 
     private static func validURL(_ raw: String) -> URL? {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard var components = URLComponents(string: trimmed) else { return nil }
+        guard !trimmed.isEmpty, var components = URLComponents(string: trimmed) else { return nil }
         if components.scheme == nil { components.scheme = "https" }
         guard components.scheme == "https" || components.scheme == "http",
-              let host = components.host, host.contains(".") || host == "localhost",
+              let host = components.host,
+              host.contains(".") || host == "localhost",
               let url = components.url else { return nil }
         return url
     }
@@ -128,7 +110,6 @@ private struct BackspaceWebView: UIViewRepresentable {
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
-        if #available(iOS 16.4, *) { webView.isInspectable = true }
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.allowsBackForwardNavigationGestures = true
         webView.load(URLRequest(url: url, cachePolicy: .useProtocolCachePolicy, timeoutInterval: 30))
@@ -136,9 +117,8 @@ private struct BackspaceWebView: UIViewRepresentable {
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
-        if webView.url?.host != url.host {
-            webView.load(URLRequest(url: url, timeoutInterval: 30))
-        }
+        guard webView.url?.absoluteString != url.absoluteString else { return }
+        webView.load(URLRequest(url: url, cachePolicy: .useProtocolCachePolicy, timeoutInterval: 30))
     }
 
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
@@ -149,7 +129,7 @@ private struct BackspaceWebView: UIViewRepresentable {
             type: WKMediaCaptureType,
             decisionHandler: @escaping (WKPermissionDecision) -> Void
         ) {
-            // iOS still presents its system privacy prompt before granting access.
+            // WebKit presents the normal iOS camera/microphone permission prompt.
             decisionHandler(.prompt)
         }
 
