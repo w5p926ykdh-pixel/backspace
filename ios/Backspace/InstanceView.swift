@@ -11,13 +11,12 @@ struct InstanceView: View {
         Group {
             if let activeURL {
                 BackspaceWebView(url: activeURL)
-                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                    .ignoresSafeArea()
+                    .ignoresSafeArea(.all)
             } else {
                 setup
             }
         }
-        .background(Color.black)
+        .background(Color.black.ignoresSafeArea())
         .preferredColorScheme(.dark)
         .onAppear {
             address = savedURL
@@ -27,8 +26,6 @@ struct InstanceView: View {
         }
     }
 
-    // This is only the first-run instance selector. Once connected, the app
-    // displays the instance's unmodified Backspace web client edge-to-edge.
     private var setup: some View {
         VStack(alignment: .leading, spacing: 22) {
             Spacer()
@@ -76,7 +73,7 @@ struct InstanceView: View {
         .padding(26)
         .frame(maxWidth: 560)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(red: 0.055, green: 0.055, blue: 0.075))
+        .background(Color(red: 0.055, green: 0.055, blue: 0.075).ignoresSafeArea())
     }
 
     private func connect() {
@@ -131,7 +128,6 @@ private struct BackspaceWebView: UIViewRepresentable {
             type: WKMediaCaptureType,
             decisionHandler: @escaping (WKPermissionDecision) -> Void
         ) {
-            // WebKit presents the normal iOS camera/microphone permission prompt.
             decisionHandler(.prompt)
         }
 
