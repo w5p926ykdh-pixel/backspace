@@ -4,8 +4,9 @@ import SwiftUI
 struct BackspaceApp: App {
     var body: some Scene {
         WindowGroup {
-            InstanceView()
+            ClientRootView()
                 .preferredColorScheme(.dark)
+                .statusBarHidden()
         }
     }
 }
